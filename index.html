@@ -16,7 +16,8 @@
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{background:#292522;font-family:"DM Sans",sans-serif}
-.stage{position:relative;width:100%;height:100svh;min-height:480px;overflow:hidden;isolation:isolate;background:#292522 url('/assets/venix-portrait.png') 54% 47%/cover no-repeat}
+.stage{position:relative;width:100%;height:100svh;min-height:480px;overflow:hidden;isolation:isolate;background:#292522}
+.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 47%;z-index:0}
 .stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,17,16,.34) 0%,rgba(18,17,16,.12) 27%,transparent 54%),linear-gradient(0deg,rgba(13,12,11,.54) 0%,rgba(13,12,11,.16) 20%,transparent 47%)}
 .signature{position:absolute;z-index:2;left:7.2%;bottom:8.5%;color:#fff}
 .name{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(54px,7.3vw,104px);font-weight:500;line-height:.86;letter-spacing:-.045em;text-shadow:0 2px 22px rgba(0,0,0,.14)}
@@ -26,7 +27,7 @@ body{background:#292522;font-family:"DM Sans",sans-serif}
 .github:hover{opacity:.65}
 .github svg{width:14px;height:14px;fill:currentColor}
 @media(max-width:760px){
- .stage{background-position:51% center}
+ .portrait{object-position:51% center}
  .stage:before{background:linear-gradient(0deg,rgba(13,12,11,.62) 0%,rgba(13,12,11,.24) 24%,transparent 58%)}
  .signature{left:7%;bottom:8%}
  .name{font-size:clamp(54px,13vw,82px)}
@@ -38,7 +39,7 @@ body{background:#292522;font-family:"DM Sans",sans-serif}
 </style>
 </head>
 <body>
-<main class="stage" aria-label="Venix Ahn">
+<main class="stage" aria-label="Venix Ahn">\n <img class="portrait" src="/assets/venix-portrait.png" alt="" fetchpriority="high">
  <div class="signature">
   <div class="name">Venix Ahn</div>
   <div class="meta">
