@@ -1,394 +1,132 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2ec">
-  <meta name="description" content="Venix Ahn — software engineer, builder, and lifelong learner. Exploring software, systems, science, and design.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Venix Ahn — Engineer, Builder, Curious Mind">
-  <meta property="og:description" content="I build software, explore systems, and turn curiosity into working things.">
-  <meta property="og:url" content="https://venixahn.github.io/">
-  <title>Venix Ahn — Engineer, Builder, Curious Mind</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f4f2ec;
-      --paper-2: #ebe8df;
-      --ink: #171a1d;
-      --muted: #686b69;
-      --line: rgba(23, 26, 29, .14);
-      --blue: #3157e8;
-      --blue-dark: #203eb9;
-      --lime: #d9f36a;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: "DM Sans", sans-serif;
-      --display: "Space Grotesk", sans-serif;
-      --mono: "DM Mono", monospace;
-      --max: 1180px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    .shell { width: min(var(--max), calc(100% - 64px)); margin: 0 auto; }
-    .topline {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 27px 0; border-bottom: 1px solid var(--line);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-mark {
-      width: 34px; height: 34px; display: grid; place-items: center;
-      background: var(--ink); color: var(--paper); border-radius: 50%;
-      font: 600 15px var(--display); letter-spacing: -.08em;
-    }
-    .brand-name { font: 600 15px var(--display); letter-spacing: -.03em; }
-    .top-note { font: 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
-    .hero {
-      min-height: 690px; display: grid; grid-template-columns: 1.08fr .92fr;
-      align-items: center; gap: 44px; padding: 92px 0 104px;
-    }
-    .eyebrow, .section-kicker {
-      display: flex; align-items: center; gap: 10px;
-      color: var(--blue); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase;
-    }
-    .eyebrow:before, .section-kicker:before {
-      content: ""; width: 24px; height: 1px; background: currentColor;
-    }
-    h1 {
-      max-width: 720px; margin: 26px 0 25px;
-      font: 500 clamp(58px, 7.1vw, 100px)/.98 var(--display);
-      letter-spacing: -.085em;
-    }
-    h1 .serif { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.075em; }
-    .hero-copy {
-      max-width: 500px; color: var(--muted); font-size: 17px; line-height: 1.75;
-    }
-    .hero-copy strong { color: var(--ink); font-weight: 600; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 35px; }
-    .button {
-      display: inline-flex; align-items: center; gap: 15px; padding: 15px 19px;
-      color: white; background: var(--blue); border: 1px solid var(--blue);
-      text-decoration: none; font-size: 13px; font-weight: 600; transition: .2s ease;
-    }
-    .button:hover { background: var(--blue-dark); transform: translateY(-2px); }
-    .text-link { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; text-decoration: none; }
-    .text-link span { transition: transform .2s ease; }
-    .text-link:hover span { transform: translate(3px, -3px); }
-    .visual {
-      position: relative; min-height: 440px; display: grid; place-items: center;
-      isolation: isolate;
-    }
-    .visual:before {
-      content: ""; position: absolute; z-index: -1; width: min(82%, 390px); aspect-ratio: 1;
-      border-radius: 50%; background: var(--lime); filter: saturate(.9);
-    }
-    .orbit { position: absolute; width: 92%; max-width: 490px; aspect-ratio: 1; border: 1px solid rgba(23,26,29,.2); border-radius: 50%; transform: rotate(-23deg); }
-    .orbit:after { content: ""; position: absolute; inset: 12%; border: 1px dashed rgba(23,26,29,.22); border-radius: 50%; }
-    .orbit-dot { position: absolute; width: 13px; height: 13px; border-radius: 50%; background: var(--blue); top: 13%; right: 15%; box-shadow: 0 0 0 7px rgba(49,87,232,.12); }
-    .orbit-dot.two { width: 8px; height: 8px; background: var(--ink); top: auto; right: auto; bottom: 16%; left: 13%; box-shadow: none; }
-    .visual-core {
-      width: 245px; height: 285px; padding: 23px; background: var(--ink); color: var(--paper);
-      transform: rotate(5deg); box-shadow: 18px 22px 0 rgba(23,26,29,.12);
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .core-top { display: flex; justify-content: space-between; color: #a9ada7; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
-    .core-symbol { font: 500 110px/.9 var(--display); letter-spacing: -.12em; color: var(--lime); }
-    .core-bottom { display: flex; justify-content: space-between; align-items: end; font: 10px var(--mono); color: #a9ada7; }
-    .core-bottom b { color: var(--paper); font-weight: 400; }
-    .floating-tag {
-      position: absolute; padding: 10px 13px; background: var(--paper); border: 1px solid var(--line);
-      box-shadow: 0 8px 22px rgba(23,26,29,.06); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .07em;
-    }
-    .tag-one { top: 17%; left: 1%; transform: rotate(-7deg); }
-    .tag-two { right: -1%; bottom: 17%; transform: rotate(5deg); }
-    .scroll-cue { display: flex; align-items: center; gap: 12px; margin-top: 20px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .13em; }
-    .scroll-cue:before { content: ""; width: 34px; height: 1px; background: var(--line); }
-    .marquee {
-      overflow: hidden; background: var(--ink); color: var(--paper);
-      padding: 17px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
-    }
-    .marquee-track { display: flex; justify-content: space-around; gap: 35px; white-space: nowrap; font: 11px var(--mono); text-transform: uppercase; letter-spacing: .15em; }
-    .marquee i { color: var(--lime); font-style: normal; padding: 0 5px; }
-    section.content-section { padding: 112px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 48px; }
-    h2 { margin: 15px 0 0; font: 500 clamp(38px, 5vw, 62px)/1.02 var(--display); letter-spacing: -.07em; }
-    .section-intro { max-width: 360px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .featured {
-      display: grid; grid-template-columns: 1fr 1fr; background: var(--paper-2);
-      border: 1px solid var(--line); min-height: 370px;
-    }
-    .featured-art {
-      position: relative; min-height: 340px; display: grid; place-items: center; overflow: hidden;
-      background: #dce2f4;
-    }
-    .code-window {
-      position: relative; z-index: 1; width: 75%; max-width: 390px; padding: 17px 19px 20px;
-      background: #171a1d; color: #e7e9e4; box-shadow: 15px 18px 0 rgba(23,26,29,.13);
-      transform: rotate(-4deg);
-    }
-    .window-bar { display: flex; gap: 5px; padding-bottom: 16px; border-bottom: 1px solid #383c3f; }
-    .window-bar i { width: 7px; height: 7px; border-radius: 50%; background: #777c7c; }
-    .code-lines { margin-top: 17px; font: 11px/2 var(--mono); white-space: nowrap; }
-    .code-lines .dim { color: #828b8b; }
-    .code-lines .blue { color: #8da5ff; }
-    .code-lines .lime { color: #d9f36a; }
-    .art-caption { position: absolute; left: 22px; bottom: 20px; color: #4b5262; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
-    .featured-copy { padding: 46px clamp(28px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; }
-    .number { color: var(--blue); font: 11px var(--mono); letter-spacing: .12em; }
-    h3 { margin: 15px 0 14px; font: 500 34px/1.08 var(--display); letter-spacing: -.055em; }
-    .featured-copy p { color: var(--muted); font-size: 14px; line-height: 1.8; }
-    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 27px; }
-    .pill { padding: 7px 9px; border: 1px solid var(--line); color: #555a59; font: 10px var(--mono); }
-    .project-link { display: inline-flex; align-items: center; gap: 10px; width: fit-content; color: var(--blue); font-size: 13px; font-weight: 700; text-decoration: none; }
-    .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .labs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-    .lab {
-      min-height: 210px; padding: 24px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: background .2s ease;
-    }
-    .lab:hover { background: var(--paper-2); }
-    .lab-index { color: var(--muted); font: 10px var(--mono); }
-    .lab h3 { font-size: 22px; margin: 0 0 9px; }
-    .lab p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
-    .lab-arrow { align-self: end; color: var(--blue); font-size: 18px; }
-    .about {
-      background: var(--ink); color: var(--paper); padding: 100px 0 108px;
-    }
-    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
-    .about .section-kicker { color: var(--lime); }
-    .about h2 { max-width: 400px; }
-    .about-copy { max-width: 650px; padding-top: 28px; }
-    .about-copy p { color: #b6bab4; font-size: 16px; line-height: 1.9; margin: 0 0 22px; }
-    .about-copy strong { color: var(--paper); font-weight: 600; }
-    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 52px; }
-    .principle { border-top: 1px solid #45494a; padding-top: 16px; }
-    .principle span { color: var(--lime); font: 10px var(--mono); }
-    .principle h3 { margin: 13px 0 8px; font-size: 19px; }
-    .principle p { color: #929892; font-size: 12px; line-height: 1.7; margin: 0; }
-    .contact { padding: 105px 0 90px; }
-    .contact-panel { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
-    .contact h2 { max-width: 700px; font-size: clamp(48px, 7vw, 86px); }
-    .contact h2 em { color: var(--blue); font-family: var(--serif); font-weight: 400; }
-    .contact-side { max-width: 230px; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .contact-side .button { margin-top: 16px; }
-    footer { border-top: 1px solid var(--line); padding: 22px 0; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
-    .footer-links { display: flex; gap: 22px; }
-    .footer-links a { text-decoration: none; }
-    .footer-links a:hover { color: var(--blue); }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) {
-      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
-    @media (max-width: 850px) {
-      .hero { min-height: auto; grid-template-columns: 1fr; padding: 78px 0 65px; gap: 15px; }
-      .visual { min-height: 390px; }
-      .featured { grid-template-columns: 1fr; }
-      .featured-art { min-height: 300px; }
-      .labs { grid-template-columns: repeat(2, 1fr); }
-      .about-grid { grid-template-columns: 1fr; gap: 20px; }
-      .about-copy { padding-top: 0; }
-      .contact-panel { align-items: start; flex-direction: column; }
-      .contact-side { max-width: 420px; }
-    }
-    @media (max-width: 560px) {
-      .shell { width: min(100% - 38px, var(--max)); }
-      .topline { padding: 19px 0; }
-      .top-note { font-size: 9px; letter-spacing: .06em; }
-      .hero { padding-top: 65px; }
-      h1 { font-size: clamp(55px, 16vw, 76px); }
-      .hero-copy { font-size: 15px; }
-      .visual { min-height: 330px; }
-      .visual-core { width: 205px; height: 245px; }
-      .core-symbol { font-size: 90px; }
-      .floating-tag { font-size: 8px; }
-      section.content-section { padding: 78px 0; }
-      .section-head { display: block; margin-bottom: 30px; }
-      .section-intro { margin-top: 18px; }
-      .featured-copy { padding: 32px 25px 36px; }
-      .labs { grid-template-columns: 1fr 1fr; }
-      .lab { min-height: 190px; padding: 18px 15px; }
-      .lab h3 { font-size: 18px; }
-      .about { padding: 78px 0; }
-      .principles { grid-template-columns: 1fr; gap: 25px; }
-      .contact { padding: 78px 0 68px; }
-      .footer-inner { align-items: start; flex-direction: column; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9d4c8">
+<meta name="description" content="Venix Ahn — builder, engineer, curious mind.">
+<meta property="og:title" content="Venix Ahn">
+<meta property="og:description" content="Build. Learn. Create.">
+<title>Venix Ahn — Build. Learn. Create.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2425;--cream:#e9e4d8;--blue:#344fdb;--yellow:#f4c94d}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:var(--cream);color:var(--ink);font-family:"Space Grotesk",sans-serif}
+.stage{position:relative;width:100%;height:100svh;min-height:500px;overflow:hidden;isolation:isolate;background:
+radial-gradient(ellipse at 77% 43%,rgba(255,255,255,.5) 0 18%,transparent 48%),
+linear-gradient(128deg,#e9e4d8 0%,#d9d4c8 49%,#c9c7bd 100%)}
+.stage:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+.sun{position:absolute;width:min(66vw,740px);aspect-ratio:1;border-radius:50%;right:4%;top:50%;transform:translateY(-50%);background:linear-gradient(145deg,#f8df91,#e9bd59);box-shadow:inset -25px -35px 80px rgba(171,119,31,.13),0 35px 90px rgba(85,76,50,.12)}
+.ring{position:absolute;width:min(79vw,900px);aspect-ratio:1;border:1px solid rgba(39,47,43,.16);border-radius:50%;right:-3%;top:50%;transform:translateY(-50%) rotate(-18deg)}
+.ring:after{content:"";position:absolute;inset:8%;border:1px dashed rgba(39,47,43,.18);border-radius:50%}
+.wordmark{position:absolute;top:5.5%;left:6.2%;font:500 12px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.wordmark b{font-family:"Space Grotesk";font-size:18px;letter-spacing:-.08em;margin-right:12px}
+.intro{position:absolute;z-index:3;left:8%;top:50%;transform:translateY(-48%);max-width:420px}
+.kicker{font:11px "DM Mono",monospace;letter-spacing:.17em;text-transform:uppercase;color:#555d59;margin-bottom:24px}
+h1{font-size:clamp(72px,10vw,148px);line-height:.78;letter-spacing:-.105em;font-weight:600;margin:0 0 28px}
+h1 span{display:block;color:var(--blue);font-style:italic;font-weight:500;letter-spacing:-.11em}
+.tagline{font:12px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#535c59}
+.links{display:flex;align-items:center;gap:18px;margin-top:36px}
+.links a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:12px;font-weight:600;color:var(--ink);border-bottom:1px solid rgba(29,36,37,.45);padding-bottom:7px;transition:.2s}
+.links a:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.links .dot{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.figure{position:absolute;z-index:2;height:min(94vh,900px);width:auto;right:8%;bottom:-5%;filter:drop-shadow(28px 35px 20px rgba(36,38,34,.22));transform:rotate(-3deg);transform-origin:50% 90%;animation:arrive 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(35px) rotate(0)}to{opacity:1;transform:translateY(0) rotate(-3deg)}}
+.spark{position:absolute;z-index:1;color:var(--blue);font-size:34px;right:43%;top:17%;transform:rotate(12deg)}
+.caption{position:absolute;right:5.8%;bottom:5.2%;font:10px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase;color:rgba(29,36,37,.6);z-index:4}
+.stamp{position:absolute;left:6.2%;bottom:5.2%;font:10px "DM Mono",monospace;letter-spacing:.1em;color:rgba(29,36,37,.55)}
+@media(max-width:760px){
+ .stage{background:radial-gradient(ellipse at 62% 65%,rgba(255,255,255,.45),transparent 53%),linear-gradient(150deg,#e9e4d8,#d1cfc4)}
+ .sun{width:105vw;right:-28%;top:66%}
+ .ring{width:125vw;right:-40%;top:66%}
+ .wordmark{top:4%;left:6%}
+ .intro{left:7%;top:13%;transform:none;max-width:85%;z-index:4}
+ .kicker{font-size:9px;margin-bottom:16px}
+ h1{font-size:clamp(64px,15vw,104px);margin-bottom:16px}
+ .tagline{font-size:9px}
+ .links{margin-top:18px}
+ .links a{font-size:11px}
+ .figure{height:68svh;max-height:660px;right:1%;bottom:-4%;transform:rotate(-3deg)}
+ .caption{right:5%;bottom:3%;font-size:8px}
+ .stamp{left:6%;bottom:3%;font-size:8px}
+ .spark{right:17%;top:42%;font-size:24px}
+}
+@media(max-width:390px){.figure{height:62svh;right:-5%}.intro{top:12%}h1{font-size:62px}}
+@media(max-height:620px) and (min-width:761px){.figure{height:88vh}.intro{top:48%}h1{font-size:clamp(65px,8vw,105px)}}
+@media(prefers-reduced-motion:reduce){.figure{animation:none}}
+</style>
 </head>
 <body>
-  <header class="shell topline">
-    <a class="brand" href="#" aria-label="Venix Ahn home">
-      <span class="brand-mark">v.</span><span class="brand-name">venix ahn</span>
-    </a>
-    <span class="top-note">Engineer · Builder · Curious mind</span>
-  </header>
-
-  <main>
-    <section class="shell hero">
-      <div class="hero-text">
-        <div class="eyebrow">A little about what I do</div>
-        <h1>I build things.<br>I <span class="serif">follow</span> questions.</h1>
-        <p class="hero-copy">
-          I'm <strong>Venix</strong> — a software engineer, builder, and lifelong learner.
-          I’m interested in the ideas behind the interface: how systems work,
-          how products take shape, and how technology can make meaningful things possible.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="https://github.com/venixahn" target="_blank" rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="scroll-cue">Scroll to explore</div>
-      </div>
-      <div class="visual" aria-label="Abstract graphic representing ideas and systems">
-        <div class="orbit"><span class="orbit-dot"></span><span class="orbit-dot two"></span></div>
-        <span class="floating-tag tag-one">Curiosity → craft</span>
-        <div class="visual-core">
-          <div class="core-top"><span>Personal index</span><span>001 / ∞</span></div>
-          <div class="core-symbol">v.</div>
-          <div class="core-bottom"><span><b>Build.</b><br>Learn. Create.</span><span>↗</span></div>
-        </div>
-        <span class="floating-tag tag-two">Ideas into systems</span>
-      </div>
-    </section>
-
-    <div class="marquee" aria-label="Areas of interest">
-      <div class="marquee-track">
-        <span>Software <i>✳</i></span><span>Systems <i>✳</i></span><span>Science <i>✳</i></span><span>Design <i>✳</i></span><span>Meaningful products <i>✳</i></span><span>Continuous learning <i>✳</i></span>
-      </div>
-    </div>
-
-    <section class="shell content-section" id="work">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-kicker">01 / Selected work</div>
-          <h2>Making ideas<br>work in practice.</h2>
-        </div>
-        <p class="section-intro">A mix of things I build and things I study. I like getting close to the fundamentals, then turning what I learn into something tangible.</p>
-      </div>
-
-      <article class="featured reveal">
-        <div class="featured-art">
-          <div class="code-window" aria-hidden="true">
-            <div class="window-bar"><i></i><i></i><i></i></div>
-            <div class="code-lines">
-              <div><span class="dim">const</span> fs = <span class="blue">createFileSystem</span>()</div>
-              <div><span class="dim">const</span> shell = <span class="blue">connect</span>(fs)</div>
-              <br>
-              <div>shell.<span class="lime">mkdir</span>(<span class="blue">'ideas'</span>)</div>
-              <div>shell.<span class="lime">chdir</span>(<span class="blue">'ideas'</span>)</div>
-              <div>shell.<span class="lime">writeFile</span>(<span class="blue">'hello'</span>, …)</div>
-              <br>
-              <div class="dim">// one filesystem, many shells</div>
-            </div>
-          </div>
-          <span class="art-caption">A small system, built from first principles</span>
-        </div>
-        <div class="featured-copy">
-          <span class="number">01 — OPEN SOURCE PROJECT</span>
-          <h3>in-memory-fs</h3>
-          <p>A simplified Unix-like filesystem that lives entirely in memory. It models directories, inodes, links, and multiple shell connections sharing one filesystem.</p>
-          <div class="pills"><span class="pill">JavaScript</span><span class="pill">Filesystem concepts</span><span class="pill">Testing</span></div>
-          <a class="project-link" href="https://github.com/venixahn/in-memory-fs" target="_blank" rel="noreferrer">Explore the repository <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
-      <div class="section-head reveal" style="margin-top:82px;margin-bottom:28px">
-        <div>
-          <div class="section-kicker">02 / Learning in public</div>
-          <h2>Curiosity, documented.</h2>
-        </div>
-        <p class="section-intro">Focused learning repositories for exploring languages, frameworks, and the engineering ideas beneath them.</p>
-      </div>
-      <div class="labs reveal">
-        <a class="lab" href="https://github.com/venixahn/learn-java-springboot" target="_blank" rel="noreferrer">
-          <span class="lab-index">LAB / 01</span>
-          <div><h3>Java & Spring Boot</h3><p>Core Java, ecosystem fundamentals, and Spring Boot — with notes, runnable examples, and exercises.</p></div>
-          <span class="lab-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="lab" href="https://github.com/venixahn/learn-python-fastapi-django" target="_blank" rel="noreferrer">
-          <span class="lab-index">LAB / 02</span>
-          <div><h3>Python web stack</h3><p>Exploring Python alongside FastAPI and Django through hands-on experiments.</p></div>
-          <span class="lab-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="lab" href="https://github.com/venixahn/learn-ruby-rails" target="_blank" rel="noreferrer">
-          <span class="lab-index">LAB / 03</span>
-          <div><h3>Ruby on Rails</h3><p>Learning the language, conventions, and framework by working through the fundamentals.</p></div>
-          <span class="lab-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="lab" href="https://github.com/venixahn/learn-php-laravel" target="_blank" rel="noreferrer">
-          <span class="lab-index">LAB / 04</span>
-          <div><h3>PHP & Laravel</h3><p>A practical learning path through PHP, its ecosystem, and the Laravel framework.</p></div>
-          <span class="lab-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="about">
-      <div class="shell about-grid">
-        <div class="reveal">
-          <div class="section-kicker">03 / The approach</div>
-          <h2>Understand deeply. Build thoughtfully.</h2>
-        </div>
-        <div class="about-copy reveal">
-          <p>I’m drawn to more than the act of writing code. I want to understand <strong>why a system is shaped the way it is</strong> — the trade-offs, abstractions, constraints, and human needs behind it.</p>
-          <p>That curiosity takes me across software engineering, architecture, science, design, and product thinking. I learn by reading, experimenting, building, and revisiting the fundamentals until the pieces make sense.</p>
-          <div class="principles">
-            <div class="principle"><span>01 / FOUNDATION</span><h3>Know the why</h3><p>Strong foundations make better decisions possible.</p></div>
-            <div class="principle"><span>02 / PRACTICE</span><h3>Make it real</h3><p>Ideas become clearer when tested against reality.</p></div>
-            <div class="principle"><span>03 / DIRECTION</span><h3>Stay curious</h3><p>Keep exploring beyond the boundaries of a single discipline.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="shell contact">
-      <div class="contact-panel reveal">
-        <div>
-          <div class="section-kicker">04 / Say hello</div>
-          <h2>Good ideas start<br>with <em>a conversation.</em></h2>
-        </div>
-        <div class="contact-side">
-          I’m always interested in thoughtful work, interesting problems, and people who care about what they make.
-          <a class="button" href="https://github.com/venixahn" target="_blank" rel="noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="shell footer-inner">
-      <span>© <span id="year"></span> Venix Ahn</span>
-      <span>Build. Learn. Create.</span>
-      <div class="footer-links">
-        <a href="https://github.com/venixahn" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
-  </script>
+<main class="stage" aria-label="Venix Ahn personal page">
+ <div class="sun"></div><div class="ring"></div>
+ <div class="wordmark"><b>v.</b> venix ahn</div>
+ <div class="intro">
+  <div class="kicker">Engineer · Maker · Curious mind</div>
+  <h1>VENIX<span>AHN.</span></h1>
+  <div class="tagline">Build. Learn. Create.</div>
+  <div class="links">
+   <a href="https://github.com/venixahn" target="_blank" rel="noopener noreferrer"><i class="dot"></i> GitHub ↗</a>
+  </div>
+ </div>
+ <div class="spark" aria-hidden="true">✳</div>
+ <svg class="figure" viewBox="0 0 620 900" role="img" aria-label="A custom illustrated LEGO-style minifigure representing Venix" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe28a"/><stop offset=".48" stop-color="#f3c64f"/><stop offset="1" stop-color="#d99b2d"/></linearGradient>
+   <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b5557"/><stop offset=".55" stop-color="#303a3d"/><stop offset="1" stop-color="#20292c"/></linearGradient>
+   <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#333332"/><stop offset="1" stop-color="#111719"/></linearGradient>
+   <linearGradient id="leg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#252c32"/><stop offset="1" stop-color="#11191f"/></linearGradient>
+   <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <!-- legs -->
+  <path d="M203 637 Q200 625 217 620 L391 619 Q414 623 416 645 L431 835 Q433 855 411 861 L315 871 Q292 872 290 849 L278 730 L264 849 Q261 870 238 870 L141 861 Q120 858 124 836 L151 651 Q156 632 173 632Z" fill="url(#leg)" stroke="#10181c" stroke-width="7"/>
+  <path d="M153 676 L280 693 L263 830 L139 824Z" fill="#354047" opacity=".45"/>
+  <path d="M310 688 L404 672 L420 827 L300 838Z" fill="#465057" opacity=".32"/>
+  <path d="M132 838 Q188 852 263 846 L260 866 Q190 886 127 865Z" fill="#11191f"/>
+  <path d="M296 850 Q367 856 425 838 L431 863 Q367 886 300 872Z" fill="#11191f"/>
+  <!-- neck -->
+  <path d="M260 438 L357 438 L365 507 Q362 536 308 540 Q256 536 251 510Z" fill="url(#skin)" stroke="#c78d2b" stroke-width="5"/>
+  <!-- arms -->
+  <path d="M205 492 Q169 485 153 519 L93 658 Q78 693 104 712 Q133 732 154 700 L245 578Z" fill="url(#shirt)" stroke="#20292c" stroke-width="8"/>
+  <path d="M400 493 Q437 489 456 524 L521 655 Q538 688 511 710 Q483 730 462 698 L369 579Z" fill="url(#shirt)" stroke="#20292c" stroke-width="8"/>
+  <!-- hands -->
+  <path d="M91 650 Q68 648 57 672 Q46 696 68 715 Q88 733 111 719 L132 699 Q144 683 127 665 Q112 651 91 650Z" fill="url(#skin)" stroke="#c78d2b" stroke-width="6"/>
+  <path d="M510 649 Q533 647 545 671 Q557 695 535 715 Q515 733 492 719 L471 699 Q459 683 476 665 Q489 650 510 649Z" fill="url(#skin)" stroke="#c78d2b" stroke-width="6"/>
+  <!-- torso -->
+  <path d="M213 477 Q231 458 260 457 L358 457 Q388 458 408 478 L451 627 Q456 653 432 663 Q313 700 182 663 Q157 655 166 628Z" fill="url(#shirt)" stroke="#20292c" stroke-width="9"/>
+  <path d="M259 462 Q310 483 359 462" fill="none" stroke="#6b7473" stroke-width="7" opacity=".7"/>
+  <path d="M185 618 Q310 650 435 618" fill="none" stroke="#657072" stroke-width="3" opacity=".28"/>
+  <!-- small chest emblem -->
+  <path d="M350 520 L388 520 L388 560 L350 560Z" fill="#d7ded4" opacity=".94"/>
+  <path d="M359 528 L378 528 L378 536 L367 536 L367 552 L359 552Z" fill="#344fdb"/>
+  <!-- head -->
+  <path d="M188 220 Q190 155 244 128 Q310 95 378 129 Q433 157 434 225 L426 377 Q422 440 365 462 Q310 483 253 462 Q198 440 194 377Z" fill="url(#skin)" stroke="#c68b2a" stroke-width="7"/>
+  <!-- ear details -->
+  <path d="M191 292 Q160 279 160 315 Q160 350 194 352" fill="#e8b744" stroke="#c68b2a" stroke-width="6"/>
+  <path d="M431 292 Q462 279 462 315 Q462 350 428 352" fill="#e8b744" stroke="#c68b2a" stroke-width="6"/>
+  <!-- hair cap -->
+  <path d="M187 259 Q170 217 193 176 Q202 150 229 143 Q235 113 267 116 Q282 91 315 105 Q340 87 363 111 Q395 101 412 132 Q443 146 446 186 Q454 217 433 264 L419 240 Q408 253 394 246 L385 220 Q371 241 351 235 L340 211 Q320 240 298 229 L286 207 Q266 235 244 226 L232 205 Q213 239 197 255Z" fill="url(#hair)" stroke="#111719" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M207 179 Q224 140 253 145 Q267 117 291 130 Q311 108 333 129 Q363 110 382 143 Q408 141 425 178 Q395 158 373 175 Q345 151 323 176 Q299 153 276 179 Q244 156 207 179Z" fill="#414343" opacity=".55"/>
+  <!-- eyebrows -->
+  <path d="M229 285 Q267 266 296 285" fill="none" stroke="#282321" stroke-width="13" stroke-linecap="round"/>
+  <path d="M330 285 Q369 266 401 285" fill="none" stroke="#282321" stroke-width="13" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="266" cy="316" rx="12" ry="18" fill="#302a24"/>
+  <ellipse cx="365" cy="316" rx="12" ry="18" fill="#302a24"/>
+  <circle cx="270" cy="309" r="4" fill="#fff4d2"/>
+  <circle cx="369" cy="309" r="4" fill="#fff4d2"/>
+  <!-- smile -->
+  <path d="M281 373 Q315 390 350 373" fill="none" stroke="#8e4b27" stroke-width="8" stroke-linecap="round"/>
+  <path d="M290 376 Q315 382 341 376" fill="none" stroke="#f8d77d" stroke-width="3" stroke-linecap="round"/>
+  <!-- cheek light -->
+  <ellipse cx="224" cy="351" rx="17" ry="8" fill="#ffd978" opacity=".38"/>
+  <ellipse cx="406" cy="351" rx="17" ry="8" fill="#ffd978" opacity=".38"/>
+ </svg>
+ <div class="stamp">INDEPENDENT BY NATURE · ALWAYS IN PROGRESS</div>
+ <div class="caption">A small world of my own ✳</div>
+</main>
 </body>
 </html>
